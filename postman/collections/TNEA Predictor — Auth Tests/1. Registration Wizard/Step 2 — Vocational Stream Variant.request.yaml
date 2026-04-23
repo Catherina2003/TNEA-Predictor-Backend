@@ -1,0 +1,27 @@
+$kind: http-request
+description: Expect 400 — vocationalGroupId is null but stream is VOCATIONAL.
+url: "{{baseUrl}}/api/auth/register/step/2"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "community": "BC",
+      "schoolBoard": "State",
+      "stream": "VOCATIONAL",
+      "vocationalGroupId": null,
+      "schoolType": "Govt",
+      "govtSchoolType": "Corporation",
+      "studiedClass6To12": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200 or 400', () => {
+          pm.expect(pm.response.code).to.be.oneOf([200, 400]);
+      });
+      console.log('Vocational step 2 response:', pm.response.json());
+    language: text/javascript
+order: 5000

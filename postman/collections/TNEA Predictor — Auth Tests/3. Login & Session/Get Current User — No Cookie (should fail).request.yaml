@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/me"
+method: GET
+headers:
+  - key: Cookie
+    value: ""
+    description: Intentionally empty
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 401 without cookie', () => pm.response.to.have.status(401));
+      console.log('Unauthenticated /me response code:', pm.response.code);
+    language: text/javascript
+order: 5000

@@ -1,0 +1,9 @@
+$kind: collection
+description: |-
+  Complete auth flow test suite. Run in order: Registration (Steps 1–6) → Verify Email → Login → Me → Logout → Forgot Password → Reset Password.
+
+  Base URL is set as a collection variable. Change it if your port differs.
+variables:
+  baseUrl: http://localhost:8080
+  verificationToken: ""
+  resetToken: ""

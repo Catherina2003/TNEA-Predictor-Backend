@@ -1,0 +1,18 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/api/auth/register/step/3'
+order: 3000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "isFirstGenGraduate": false,
+      "isDifferentlyAbled": false,
+      "daType": null,
+      "isExServicemenWard": false,
+      "isEminentSports": false,
+      "sportsAchievement": ""
+    }

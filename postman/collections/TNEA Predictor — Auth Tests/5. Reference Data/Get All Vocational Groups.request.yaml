@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/vocational-groups"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.test('Returns array', () => {
+          const json = pm.response.json();
+          pm.expect(json).to.be.an('array');
+          console.log('Vocational groups count:', json.length);
+          if (json.length > 0) console.log('First group:', JSON.stringify(json[0]));
+      });
+    language: text/javascript
+order: 2000

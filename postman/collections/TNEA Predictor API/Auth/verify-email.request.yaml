@@ -1,0 +1,8 @@
+$kind: http-request
+name: 'Verify Email'
+method: GET
+url: '{{baseUrl}}/api/auth/verify'
+order: 7000
+queryParams:
+  - key: token
+    value: 'sample-verification-token'

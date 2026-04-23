@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'List Districts'
+method: GET
+url: '{{baseUrl}}/api/districts/'
+order: 3000

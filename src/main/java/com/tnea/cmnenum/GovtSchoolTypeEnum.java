@@ -1,0 +1,6 @@
+package com.tnea.cmnenum;
+
+public enum GovtSchoolTypeEnum {
+    CORPORATION, MUNICIPALITY, ADI_DRAVIDAR, TRIBAL_WELFARE,
+    KALLAR_RECLAMATION, FOREST_DEPT, APPROVED_AIDED
+}

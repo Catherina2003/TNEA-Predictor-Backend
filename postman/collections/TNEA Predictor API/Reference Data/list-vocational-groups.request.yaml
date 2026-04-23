@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'List Vocational Groups'
+method: GET
+url: '{{baseUrl}}/api/vocational-groups/'
+order: 1000

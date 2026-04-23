@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  Creates registration session. Sets reg_session httpOnly cookie.
+
+  Expect: 200 + message + reg_session cookie in response headers.
+url: "{{baseUrl}}/api/auth/register/step/1"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Sherin Joys Catherina",
+      "email": "sherinjoyscatherinastudy@gmail.com",
+      "password": "Test@1234"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.test('Returns message', () => {
+          const json = pm.response.json();
+          pm.expect(json.message).to.include('Step 1');
+      });
+      pm.test('reg_session cookie is set', () => {
+          const cookie = pm.cookies.get('reg_session');
+          pm.expect(cookie).to.not.be.undefined;
+          pm.expect(cookie).to.not.be.empty;
+          console.log('reg_session cookie:', cookie);
+      });
+    language: text/javascript
+order: 1000

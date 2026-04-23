@@ -1,0 +1,24 @@
+$kind: http-request
+description: Register a new user (Steps 1-6) but do NOT verify the email, then attempt login here.
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "unverified@example.com",
+      "password": "Test@1234"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 400 for unverified email', () => pm.response.to.have.status(400));
+      pm.test('Unverified message returned', () => {
+          const json = pm.response.json();
+          pm.expect(json.message).to.include('verify');
+          console.log('Unverified login response:', json.message);
+      });
+    language: text/javascript
+order: 3000

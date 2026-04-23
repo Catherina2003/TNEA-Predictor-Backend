@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register/step/1"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "",
+      "email": "not-an-email",
+      "password": "short"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 400 for invalid input', () => pm.response.to.have.status(400));
+      console.log('Validation error response:', pm.response.json());
+    language: text/javascript
+order: 3000

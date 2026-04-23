@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: e6e77bf0-648d-4a0e-89a2-dcf5ffca6f59
+
+cloudResources:
+  collections:
+    ..\postman\collections\TNEA Predictor — Auth Tests: f04cb60a-38c4-4d8a-82ff-263135c085ce
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

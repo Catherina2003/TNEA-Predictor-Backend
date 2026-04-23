@@ -1,0 +1,14 @@
+$kind: http-request
+description: Clears tnea_token cookie. Run /me after this — should return 401.
+url: "{{baseUrl}}/api/auth/logout"
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.test('Logout message returned', () => {
+          pm.expect(pm.response.json().message).to.include('Logged out');
+      });
+      console.log('Logout complete — tnea_token should be cleared');
+    language: text/javascript
+order: 6000

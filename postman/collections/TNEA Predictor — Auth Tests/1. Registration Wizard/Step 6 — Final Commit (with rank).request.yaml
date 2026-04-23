@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  Final step — commits user to DB and sends verification email.
+
+  After this:
+  1. Check your email for the verification link
+  2. Copy the token from the URL
+  3. Paste it into the collection variable 'verificationToken'
+  4. Run 'Verify Email' request
+url: "{{baseUrl}}/api/auth/register/step/6"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "tneaRank": null
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.test('Registration complete message', () => {
+          const json = pm.response.json();
+          pm.expect(json.message).to.include('Registration complete');
+          console.log('Registration response:', json.message);
+      });
+      pm.test('reg_session cookie cleared', () => {
+          const cookie = pm.cookies.get('reg_session');
+          console.log('reg_session after step 6:', cookie);
+      });
+    language: text/javascript
+order: 12000

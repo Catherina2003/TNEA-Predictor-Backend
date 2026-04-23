@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/verify?token=fake-token-that-does-not-exist"
+method: GET
+queryParams:
+  token: fake-token-that-does-not-exist
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 400 for invalid token', () => pm.response.to.have.status(400));
+      console.log('Invalid token response:', pm.response.json());
+    language: text/javascript
+order: 2000

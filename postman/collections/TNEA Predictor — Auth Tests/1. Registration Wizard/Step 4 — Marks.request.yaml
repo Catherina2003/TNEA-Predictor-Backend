@@ -1,0 +1,23 @@
+$kind: http-request
+description: Cutoff = 95 + (88/2) + (91/2) = 95 + 44 + 45.5 = 184.5
+url: "{{baseUrl}}/api/auth/register/step/4"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "maths": 95.00,
+      "subject1": 88.00,
+      "subject2": 91.00
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.test('Returns step 4 message', () => {
+          pm.expect(pm.response.json().message).to.include('Step 4');
+      });
+    language: text/javascript
+order: 8000

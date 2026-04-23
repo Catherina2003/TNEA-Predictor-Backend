@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/me"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 401 after logout', () => pm.response.to.have.status(401));
+      console.log('Post-logout /me status:', pm.response.code);
+    language: text/javascript
+order: 7000

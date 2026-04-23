@@ -1,0 +1,7 @@
+$kind: collection
+name: 'TNEA Predictor API'
+description: 'Local-mode Postman collection for discovered Spring Boot auth and reference-data endpoints.'
+variables:
+  - key: baseUrl
+    value: 'http://localhost:8080'
+    description: 'Base URL for the local Spring Boot server'

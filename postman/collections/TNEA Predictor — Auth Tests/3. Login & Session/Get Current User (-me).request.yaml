@@ -1,0 +1,18 @@
+$kind: http-request
+name: Get Current User (/me)
+description: Requires tnea_token cookie. Run after successful login.
+url: "{{baseUrl}}/api/auth/me"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.test('Returns authenticated user', () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property('id');
+          pm.expect(json).to.have.property('email');
+          pm.expect(json.emailVerified).to.be.true;
+          console.log('/me response:', JSON.stringify(json));
+      });
+    language: text/javascript
+order: 4000

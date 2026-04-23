@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register/step/3"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "isFirstGenGraduate": false,
+      "isDifferentlyAbled": true,
+      "daType": null,
+      "isExServicemenWard": false,
+      "isEminentSports": false,
+      "sportsAchievement": null
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 400 — DA type missing', () => pm.response.to.have.status(400));
+      console.log('DA validation response:', pm.response.json());
+    language: text/javascript
+order: 7000

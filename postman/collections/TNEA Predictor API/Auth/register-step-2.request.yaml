@@ -1,0 +1,19 @@
+$kind: http-request
+method: POST
+url: '{{baseUrl}}/api/auth/register/step/2'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "community": "BC",
+      "schoolBoard": "STATE_BOARD",
+      "stream": "ACADEMIC",
+      "vocationalGroupId": 1,
+      "schoolType": "GOVT",
+      "govtSchoolType": "GOVERNMENT",
+      "studiedClass6To12": true
+    }

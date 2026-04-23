@@ -1,0 +1,17 @@
+$kind: http-request
+description: Paste the token from your verification email into the 'verificationToken' collection variable before running.
+url: "{{baseUrl}}/api/auth/verify?token={{verificationToken}}"
+method: GET
+queryParams:
+  token: "{{verificationToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.test('Verified message returned', () => {
+          const json = pm.response.json();
+          pm.expect(json.message).to.include('verified');
+          console.log('Verification response:', json.message);
+      });
+    language: text/javascript
+order: 1000

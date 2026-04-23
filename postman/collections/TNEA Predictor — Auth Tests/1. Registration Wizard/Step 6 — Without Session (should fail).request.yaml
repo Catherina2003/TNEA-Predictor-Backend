@@ -1,0 +1,23 @@
+$kind: http-request
+description: Simulates hitting step 6 without a session. Must return 400.
+url: "{{baseUrl}}/api/auth/register/step/6"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Cookie
+    value: ""
+    description: Intentionally empty — no reg_session
+body:
+  type: text
+  content: |-
+    {
+      "tneaRank": null
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 400 — no session', () => pm.response.to.have.status(400));
+      console.log('No session response:', pm.response.json());
+    language: text/javascript
+order: 13000

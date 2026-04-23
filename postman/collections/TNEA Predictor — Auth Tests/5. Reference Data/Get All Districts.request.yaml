@@ -1,0 +1,16 @@
+$kind: http-request
+description: Public endpoint. Returns empty array if no districts seeded yet — that's OK at this stage.
+url: "{{baseUrl}}/api/districts"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.test('Returns array', () => {
+          const json = pm.response.json();
+          pm.expect(json).to.be.an('array');
+          console.log('Districts count:', json.length);
+          if (json.length > 0) console.log('First district:', JSON.stringify(json[0]));
+      });
+    language: text/javascript
+order: 1000

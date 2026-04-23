@@ -1,0 +1,8 @@
+$kind: http-request
+name: 'Get Vocational Group By ID'
+method: GET
+url: '{{baseUrl}}/api/vocational-groups/{id}'
+order: 2000
+pathVariables:
+  - key: id
+    value: '1'
